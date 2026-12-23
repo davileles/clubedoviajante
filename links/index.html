@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Links | Davi Leles</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e2538">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1e2538;color:#eee;font:400 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.pagina{max-width:480px;min-height:100vh;margin:0 auto;padding:32px 16px 16px;display:flex;flex-direction:column}
+header{margin-bottom:24px;text-align:center}
+h1,h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;margin:0;color:#fff}
+h1{font-size:40px;line-height:1}
+header p{margin:8px 0 0}
+main{flex:1}
+#lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cartao{display:flex;align-items:center;gap:16px;min-height:56px;padding:12px;border-radius:16px;background:#2a3246;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.cartao:active{background:#364059}
+@media(hover:hover){.cartao:hover{background:#364059}}
+a:focus-visible{outline:3px solid #6fb3ff;outline-offset:2px}
+.cartao img{flex:none;width:96px;height:128px;object-fit:cover;border-radius:10px;background:#1e2538}
+.texto{min-width:0}
+.etiqueta{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:#0a56d4;color:#fff;font-size:12px;font-weight:600}
+h2{font-size:23px;line-height:1.1}
+.botao{display:block;margin-top:8px;color:#6fb3ff;font-size:15px;font-weight:600}
+#aviso{margin:32px 0;text-align:center}
+footer{margin-top:24px;text-align:center}
+footer a{display:inline-flex;align-items:center;min-height:56px;padding:0 16px;color:#eee;font-size:14px}
+</style>
+</head>
+<body>
+<div class="pagina">
+<header>
+<h1>Davi Leles</h1>
+<p>Os links dos meus vídeos</p>
+</header>
+<main>
+<ul id="lista"></ul>
+<p id="aviso" role="status" hidden></p>
+<noscript><p>Ative o JavaScript para ver os links.</p></noscript>
+</main>
+<footer><a href="https://clubedoviajante.com.br/">Conhecer o Clube do Viajante</a></footer>
+</div>
+<script>
+// Entradas em links.json; cada uma aparece sozinha quando chega a "data".
+// ?todos=1 mostra também as futuras, para conferência.
+async function buscar() {
+  const r = await fetch('links.json?v=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const mostrarTodos = new URLSearchParams(location.search).get('todos') === '1';
+
+function el(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto) e.textContent = texto;
+  return e;
+}
+
+function avisar(texto) {
+  const aviso = document.getElementById('aviso');
+  aviso.textContent = texto;
+  aviso.hidden = false;
+}
+
+function cartao(item, primeiro) {
+  const a = el('a', 'cartao');
+  a.href = item.url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  const img = el('img');
+  img.loading = 'lazy';
+  img.width = 96;
+  img.height = 128;
+  img.alt = 'Capa do vídeo: ' + item.titulo;
+  img.src = item.capa;
+  const texto = el('div', 'texto');
+  if (primeiro) texto.append(el('span', 'etiqueta', 'Do último vídeo'));
+  const botao = el('span', 'botao', item.botao + '\u00a0');
+  const seta = el('span', '', '→');
+  seta.setAttribute('aria-hidden', 'true');
+  botao.append(seta);
+  texto.append(el('h2', '', item.titulo), botao);
+  a.append(img, texto);
+  const li = el('li');
+  li.append(a);
+  return li;
+}
+
+buscar().then(function (dados) {
+  const itens = dados
+    .filter(function (i) { return mostrarTodos || Date.parse(i.data) <= Date.now(); })
+    .sort(function (a, b) { return Date.parse(b.data) - Date.parse(a.data); });
+  if (!itens.length) return avisar('Os links dos próximos vídeos aparecem aqui.');
+  document.getElementById('lista').append(...itens.map(function (i, n) { return cartao(i, n === 0); }));
+}).catch(function () {
+  avisar('Não foi possível carregar os links. Atualize a página.');
+});
+</script>
+</body>
+</html>

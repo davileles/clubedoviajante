@@ -1,0 +1,42 @@
+[
+  {
+    "id": "londres-sky-garden",
+    "data": "2027-01-03T19:00:00-03:00",
+    "titulo": "O jardim no alto de Londres que sai de graça",
+    "botao": "Reservar o Sky Garden",
+    "url": "https://skygarden.london/booking",
+    "capa": "capas/londres-sky-garden.jpg"
+  },
+  {
+    "id": "paris-torre-eiffel",
+    "data": "2027-01-10T19:00:00-03:00",
+    "titulo": "O apartamento no topo da Torre Eiffel",
+    "botao": "Ingresso oficial da Torre Eiffel",
+    "url": "https://ticket.toureiffel.paris",
+    "capa": "capas/paris-torre-eiffel.jpg"
+  },
+  {
+    "id": "dubai-burj-khalifa",
+    "data": "2027-01-24T19:00:00-03:00",
+    "titulo": "No Burj Khalifa o sol se põe duas vezes",
+    "botao": "Ingresso para subir no Burj Khalifa",
+    "url": "https://www.burjkhalifa.ae",
+    "capa": "capas/dubai-burj-khalifa.jpg"
+  },
+  {
+    "id": "orlando-magic-kingdom",
+    "data": "2027-01-31T19:00:00-03:00",
+    "titulo": "O Magic Kingdom fica no segundo andar",
+    "botao": "Ingressos da Disney",
+    "url": "https://disneyworld.disney.go.com/pt-br/",
+    "capa": "capas/orlando-magic-kingdom.jpg"
+  },
+  {
+    "id": "roteiro-paris",
+    "data": "2027-02-14T19:00:00-03:00",
+    "titulo": "O erro que mais cansa em Paris",
+    "botao": "Roteiro pronto de Paris: 3, 5 e 7 dias",
+    "url": "https://roteiros.clubedoviajante.com.br/paris/",
+    "capa": "capas/roteiro-paris.jpg"
+  }
+]
