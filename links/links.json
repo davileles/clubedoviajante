@@ -16,6 +16,14 @@
     "capa": "capas/paris-torre-eiffel.jpg"
   },
   {
+    "id": "roteiro-madri-barcelona",
+    "data": "2027-01-13T12:00:00-03:00",
+    "titulo": "O erro que custa um dia entre Madri e Barcelona",
+    "botao": "Roteiro pronto de Madri e Barcelona: 3, 5 e 7 dias",
+    "url": "https://roteiros.clubedoviajante.com.br/madri-barcelona/",
+    "capa": "capas/roteiro-madri-barcelona.jpg"
+  },
+  {
     "id": "dubai-burj-khalifa",
     "data": "2027-01-24T19:00:00-03:00",
     "titulo": "No Burj Khalifa o sol se põe duas vezes",
