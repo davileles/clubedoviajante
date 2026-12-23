@@ -8,6 +8,14 @@
     "capa": "capas/londres-sky-garden.jpg"
   },
   {
+    "id": "roteiro-paris",
+    "data": "2027-01-06T12:00:00-03:00",
+    "titulo": "O erro que mais cansa em Paris",
+    "botao": "Roteiro pronto de Paris: 3, 5 e 7 dias",
+    "url": "https://roteiros.clubedoviajante.com.br/paris/",
+    "capa": "capas/roteiro-paris.jpg"
+  },
+  {
     "id": "paris-torre-eiffel",
     "data": "2027-01-10T19:00:00-03:00",
     "titulo": "O apartamento no topo da Torre Eiffel",
@@ -38,13 +46,5 @@
     "botao": "Ingressos da Disney",
     "url": "https://disneyworld.disney.go.com/pt-br/",
     "capa": "capas/orlando-magic-kingdom.jpg"
-  },
-  {
-    "id": "roteiro-paris",
-    "data": "2027-02-14T19:00:00-03:00",
-    "titulo": "O erro que mais cansa em Paris",
-    "botao": "Roteiro pronto de Paris: 3, 5 e 7 dias",
-    "url": "https://roteiros.clubedoviajante.com.br/paris/",
-    "capa": "capas/roteiro-paris.jpg"
   }
 ]
